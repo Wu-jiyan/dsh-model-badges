@@ -1,0 +1,58 @@
+{
+  "name": "dsh-model-badges",
+  "version": "0.1.0",
+  "description": "Blue model badge for third-party provider models in the DeepSeek Harness composer model selector, so a gateway serving deepseek-v4.1-flash-1017 and -1214 shows the same 1017 / 1214 tag as the official DeepSeek routes.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "model-selector",
+    "model-badge"
+  ],
+  "license": "MIT",
+  "author": "Wu-jiyan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wu-jiyan/dsh-model-badges.git"
+  },
+  "homepage": "https://github.com/Wu-jiyan/dsh-model-badges#readme",
+  "bugs": {
+    "url": "https://github.com/Wu-jiyan/dsh-model-badges/issues"
+  },
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0",
+    "node": ">=20"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
